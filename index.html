@@ -1,0 +1,186 @@
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>नया साल 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  overflow:hidden;
+  background: linear-gradient(-45deg, #ff5f6d, #ffc371, #47caff, #6a82fb);
+  background-size: 400% 400%;
+  animation:gradientBG 12s ease infinite;
+  color:#fff;
+}
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ===== Text Animations ===== */
+h1, #wishText{
+  background: linear-gradient(90deg, red, orange, yellow, green, blue, violet);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:rainbowText 4s ease infinite, glow 2s ease-in-out infinite alternate;
+  font-weight:bold;
+  margin:15px 0;
+}
+@keyframes rainbowText{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+@keyframes glow{
+  from{text-shadow:0 0 5px gold;}
+  to{text-shadow:0 0 25px orange;}
+}
+
+/* GIF Box */
+.gif-box img{
+  width:80%;
+  max-width:300px;
+  display:block;
+  margin:15px auto;
+  border-radius:10px;
+}
+
+/* Input & Button */
+input, button{
+  width:80%;
+  max-width:300px;
+  padding:10px;
+  font-size:16px;
+  border-radius:8px;
+  margin-top:10px;
+  border:none;
+}
+button{
+  background:#25D366;
+  color:#fff;
+  cursor:pointer;
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  background:gold;
+  opacity:0.8;
+  top:0;
+  animation:fall 3s linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Canvas fireworks */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 आप और आपके परिवार को नए साल की शुभकामनाएँ 🎉</h1>
+
+<div class="gif-box">
+  <img src="https://i.giphy.com/media/hvSRAnH25Y0bBwkDH5/giphy.gif" alt="Happy New Year GIF">
+</div>
+
+<input id="nameInput" placeholder="✍️ अपना नाम लिखें">
+
+<div id="wishText">
+🎆 आपको और आपके परिवार को नए साल की शुभकामनाएँ 🎆
+</div>
+
+<button onclick="share()">📲 WhatsApp पर शेयर करें</button>
+
+<!-- Fireworks Canvas -->
+<canvas id="fw"></canvas>
+
+<script>
+// Name Input System
+nameInput.oninput = ()=>{
+ document.getElementById("wishText").innerText =
+ "🎇 "+nameInput.value+" की ओर से आपको और आपके परिवार को नए साल की शुभकामनाएँ 🎇";
+}
+
+// WhatsApp Share
+function share(){
+ const n = nameInput.value || "आपके मित्र";
+ const link = location.href.split("?")[0]+"?name="+encodeURIComponent(n);
+ const msg = "🎉 नए साल की हार्दिक शुभकामनाएँ 🎉\n\n"+
+             n+" की तरफ से शुभकामनाएँ!\n\n"+link;
+ window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank");
+}
+
+// Auto Name from URL
+const params = new URLSearchParams(window.location.search);
+if(params.get("name")){
+ nameInput.value = params.get("name");
+ nameInput.dispatchEvent(new Event("input"));
+}
+
+// Confetti generation
+for(let i=0;i<50;i++){
+ let c = document.createElement("div");
+ c.className = "confetti";
+ c.style.left = Math.random()*100+"vw";
+ c.style.width = c.style.height = (Math.random()*6+4)+"px";
+ c.style.animationDuration = (Math.random()*3+2)+"s";
+ document.body.appendChild(c);
+}
+
+// Fireworks Canvas
+const c=fw,ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let p=[];
+function blast(x,y){
+ for(let i=0;i<80;i++)
+  p.push({x,y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,a:1,h:Math.random()*360});
+}
+(function anim(){
+ ctx.clearRect(0,0,c.width,c.height);
+ p.forEach((o,i)=>{
+  o.x+=o.vx;o.y+=o.vy;o.a-=.015;
+  ctx.fillStyle=`hsla(${o.h},100%,60%,${o.a})`;
+  ctx.beginPath();ctx.arc(o.x,o.y,2,0,7);ctx.fill();
+  if(o.a<=0)p.splice(i,1);
+ });
+ if(Math.random()<.05)blast(Math.random()*c.width,Math.random()*c.height/2);
+ requestAnimationFrame(anim);
+})();
+</script>
+
+</body>
+</html>
+<script>
+  atOptions = {
+    'key' : '2890762e058dec81ab9eba7a8250d495',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/2890762e058dec81ab9eba7a8250d495/invoke.js"></script>
